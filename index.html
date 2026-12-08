@@ -93,14 +93,13 @@ h1{font-size:clamp(40px,5vw,54px);font-weight:380;letter-spacing:-.022em;line-he
 </div>
 
 <style>
-.feat {
-  display: grid;
-  grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
-  gap: 32px;
-  align-items: start;
-  padding-bottom: 30px;
-  margin-bottom: 30px;
-  border-bottom: 1px solid var(--rule);
+.fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 3px;
+  background: #fff;
 }
 .feat .fig { margin: 4px 0 0; }
 .feat:last-child {
