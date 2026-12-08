@@ -93,6 +93,16 @@ h1{font-size:clamp(40px,5vw,54px);font-weight:380;letter-spacing:-.022em;line-he
 </div>
 
 <style>
+.feat {
+  display: grid;
+  grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  padding-bottom: 30px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--rule);
+}
+.feat .fig { margin: 4px 0 0; }
 .feat:last-child {
   border-bottom: none;
   padding-bottom: 0;
@@ -100,19 +110,19 @@ h1{font-size:clamp(40px,5vw,54px);font-weight:380;letter-spacing:-.022em;line-he
 }
 
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,64px) 40px}
-.fig img{display:block;width:100%;height:auto;background:#fff;border-radius:2px}
+.fig img{display:block;width:100%;height:auto;max-height:180px;object-fit:contain;background:#fff;border-radius:2px}
 .fig figcaption{font-style:italic;color:var(--muted);font-size:15px;margin-top:8px}
 figure{margin:0}
 .meta{display:flex;align-items:center;gap:10px;margin:18px 0 10px;font:13px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted)}
 .feat .meta{margin-top:0}
 .chip{border:1px solid var(--rule);border-radius:3px;padding:1px 7px;color:var(--ink)}
-.pt{font-size:clamp(21px,2.2vw,26px);font-weight:440;letter-spacing:-.012em;line-height:1.2;margin:0}
+.pt{font-size:clamp(21px,2.2vw,23px);font-weight:440;letter-spacing:-.012em;line-height:1.2;margin:0}
 .pgrid .pt{font-size:21px;font-weight:470}
 .au{font:14px/1.5 "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margin:8px 0 0}
 .au b{color:var(--ink);font-weight:500}
-.ds{margin:10px 0 0;font-size:17px}
+.ds{margin:10px 0 0;font-size:17px;line-height:1.6}
 .rd{display:inline-block;margin-top:12px;font:500 15px "IBM Plex Sans",system-ui,sans-serif}
-@media(max-width:760px){.feat,.pgrid{grid-template-columns:1fr}.feat{gap:20px}}
+@media(max-width:760px){.feat,.pgrid{grid-template-columns:1fr}.feat{gap:18px}.feat .fig{max-width:360px}}
 </style>
 <section class="band tint" id="research">
   <div class="wrap">
