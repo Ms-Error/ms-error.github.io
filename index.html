@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pranavi Tadivalasa</title>
+<meta name="claude:search" content="Personal academic portfolio of a software engineer and researcher in retrieval and question answering. A clean serif page with research papers and their figures, work at Oracle as a timeline, and a swipeable carousel of project diagrams. Similar to a classic graduate-student homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet academic homepage. IDEA a well-set graduate student's site. PICTURE paper figures and project images.
+   COLOUR grey-green paper, deep ink, teal links, one deep teal band. TYPE Newsreader + IBM Plex Sans for labels.
+   LAYOUT wide 1200px page; hero text left, photo right; bands stack on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f1f2ee,#101513);--ink:light-dark(#1c2220,#e3e8e2);--muted:light-dark(#56605c,#9aa59f);--rule:light-dark(#d3d8d3,#2a312e);--link:light-dark(#0f766e,#6cc3b4);--tint:light-dark(#e3e9e5,#171d1b);--deep:light-dark(#d5e6e0,#0e3530);--panel:light-dark(#fbfcfa,#161c1a);--warm:light-dark(#b7791f,#e3ad4f);--soft:light-dark(#dfe5e1,#2b3431);--line:light-dark(#c3ccc7,#3a4541)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Newsreader,Georgia,serif;overflow-x:clip}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,.track:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.sans{font-family:"IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,6vw,96px)}
+.band{padding:clamp(56px,7vw,100px) 0}
+.tint{background:var(--tint)}
+.deep{background:var(--deep)}
+h2{font-size:clamp(32px,4vw,40px);font-weight:400;letter-spacing:-.018em;line-height:1.05;margin:0}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.head a{font:500 15px "IBM Plex Sans",system-ui,sans-serif}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:6px 24px;flex-wrap:wrap;min-height:64px;padding-block:10px}
+.nm{color:var(--ink);font-size:19px}
+.bar nav{display:flex;flex-wrap:wrap;gap:4px 22px;font:15px "IBM Plex Sans",system-ui,sans-serif}
+.bar nav a{color:var(--muted)}
+.bar nav a.on{color:var(--ink);font:italic 17px Newsreader,Georgia,serif}
+</style>
+<header class="bar">
+  <div class="wrap">
+    <a class="nm" href="#top">Pranavi Tadivalasa</a>
+    <nav aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="https://drive.google.com/file/d/17foduy3fsWICCdwU0TnPopvwmMqVjoyL/view?usp=sharing">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,34em) 300px;justify-content:space-between;gap:40px;padding:clamp(48px,7vw,88px) 0 clamp(40px,5vw,64px)}
+.hero.nophoto{grid-template-columns:minmax(0,38em)}
+h1{font-size:clamp(40px,5vw,54px);font-weight:380;letter-spacing:-.022em;line-height:1;margin:0 0 20px}
+.role{font-style:italic;color:var(--muted);margin:0 0 26px;line-height:1.45}
+.hero p{margin:0 0 16px}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;font:500 15px "IBM Plex Sans",system-ui,sans-serif}
+.links a{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--link) 40%,transparent);text-underline-offset:4px}
+.photo{width:100%;aspect-ratio:4/5;background:var(--tint);border:1px solid var(--rule);border-radius:3px;margin-top:10px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.photo svg{width:70%;fill:color-mix(in srgb,var(--muted) 35%,var(--tint))}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.photo{order:-1;width:180px;margin:0}}
+</style>
+<main>
+<div class="wrap">
+  <section class="hero" id="hero">
+    <div>
+      <h1>Pranavi Tadivalasa</h1>
+      <p class="role">Data Systems Engineer 2<br>Oracle, Bengaluru</p>
+      <p>I am a Data Systems Engineer 2 at <a href="https://www.oracle.com/">Oracle</a>, where I build Oracle Vector DB, the service that lets AI applications store and search their data inside Oracle Database. I have also built approval controls for Oracle's cloud databases and brought generative AI into failure handling, halving time to diagnosis.</p>
+      <p>My research is on search, question answering, and knowing when an AI system's answer can be trusted. In 2026 I have four papers, at NeurIPS and EMNLP workshops and at TREC, including a single-author paper at EMNLP.</p>
+      <p>I graduated from <a href="https://www.iiita.ac.in/">IIIT Allahabad</a> in 2024 with a 9.03/10 GPA, and I have mentored for Google Summer of Code and ICPC Women.</p>
+      <div class="links">
+        <a href="mailto:tpranavi29@gmail.com">Email</a>
+        <a href="https://drive.google.com/file/d/17foduy3fsWICCdwU0TnPopvwmMqVjoyL/view?usp=sharing">Resume</a>
+        <a href="https://github.com/Ms-Error">GitHub</a>
+        <a href="https://www.linkedin.com/in/pranavi-t-3a7815218/">LinkedIn</a>
+      </div>
+    </div>
+    <div class="photo" role="img" aria-label="Photo placeholder"><svg viewBox="0 0 120 150" aria-hidden="true"><circle cx="60" cy="56" r="22"/><path d="M18 150c0-30 19-50 42-50s42 20 42 50z"/></svg></div>
+  </section>
+</div>
+
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-bottom:clamp(40px,5vw,64px);border-bottom:1px solid var(--rule);margin-bottom:clamp(40px,5vw,64px)}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,64px) 40px}
+.fig img{display:block;width:100%;height:auto;background:#fff;border-radius:2px}
+.fig figcaption{font-style:italic;color:var(--muted);font-size:15px;margin-top:8px}
+figure{margin:0}
+.meta{display:flex;align-items:center;gap:10px;margin:18px 0 10px;font:13px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted)}
+.feat .meta{margin-top:0}
+.chip{border:1px solid var(--rule);border-radius:3px;padding:1px 7px;color:var(--ink)}
+.pt{font-size:clamp(21px,2.2vw,26px);font-weight:440;letter-spacing:-.012em;line-height:1.2;margin:0}
+.pgrid .pt{font-size:21px;font-weight:470}
+.au{font:14px/1.5 "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margin:8px 0 0}
+.au b{color:var(--ink);font-weight:500}
+.ds{margin:10px 0 0;font-size:17px}
+.rd{display:inline-block;margin-top:12px;font:500 15px "IBM Plex Sans",system-ui,sans-serif}
+@media(max-width:760px){.feat,.pgrid{grid-template-columns:1fr}.feat{gap:20px}}
+</style>
+<section class="band tint" id="research">
+  <div class="wrap">
+    <div class="head"><h2>Research</h2></div>
+
+    <article class="feat">
+      <figure class="fig"><a href="images/docsem.webp"><img src="images/docsem.webp" alt="Pipeline: document transcription, evidence localization, quantitative reasoning, and verification with a disagreement adjudicator" width="1800" height="600"></a><figcaption>DocInsights 2026, system overview</figcaption></figure>
+      <div>
+        <div class="meta"><span class="chip">EMNLP Workshop</span>2026</div>
+        <h3 class="pt">Retrieve, Reason, Verify: A Modular Multi-Model System for DocSem</h3>
+        <p class="au"><b>Pranavi Tadivalasa</b></p>
+        <p class="ds">A system that answers numerical questions about document images and cites the passage it used. Given the right passage, it answered 215 of 217 questions. On the hidden test, most of its errors came from choosing the wrong passage, not from the calculation.</p>
+        <a class="rd" href="https://aclanthology.org/2026.docinsights-1.33/">Read paper</a>
+      </div>
+    </article>
+
+    <div class="pgrid">
+      <article>
+        <figure class="fig"><a href="images/eeg.webp"><img src="images/eeg.webp" alt="Failure-detection AUROC for LaBraM and CBraMod across four sleep cohorts as signals are added" loading="lazy" width="1600" height="635"></a><figcaption>NeurIPS GenAI4Health 2026, Fig. 2</figcaption></figure>
+        <div class="meta"><span class="chip">NeurIPS Workshop</span>2026</div>
+        <h3 class="pt">From Confidence to Explanations: Evaluating Reliability of EEG Foundation Models Across Distribution Shifts</h3>
+        <p class="au">Neehar Haldar*, <b>Pranavi Tadivalasa*</b> · *equal contribution</p>
+        <p class="ds">We tested whether the signals that flag a sleep-staging model's mistakes still work on patients from other datasets. Model confidence held up; the more complex signals did not reliably add to it.</p>
+        <a class="rd" href="https://openreview.net/forum?id=erXtPiUabh">Read paper</a>
+      </article>
+      <article>
+        <figure class="fig"><a href="images/trec-rag.webp"><img src="images/trec-rag.webp" alt="Retrieval architecture with a shared-pool reranking cascade and an evidence-guided hybrid pipeline" loading="lazy" width="1600" height="556"></a><figcaption>TREC RAG 2026, Fig. 1</figcaption></figure>
+        <div class="meta"><span class="chip">TREC</span>2026</div>
+        <h3 class="pt">Hybrid Retrieval and Cascaded Reranking at TREC RAG 2026</h3>
+        <p class="au">Ramesh K. Bhukya, <b>Pranavi Tadivalasa</b>, Mourya Reddy Karnati</p>
+        <p class="ds">Eight retrieval runs for questions with several parts. Our reranking cascade had the best precision (0.68), and a run that searches again for missing parts covered more of the answer facts (0.85 against 0.73).</p>
+        <a class="rd" href="https://drive.google.com/file/d/1xLk42SHbh6fySmRlQBuZ-B3A9aWlidWx/view">Read paper</a>
+      </article>
+      <article>
+        <figure class="fig"><a href="images/trecvid.webp"><img src="images/trecvid.webp" alt="Pipeline showing where paraphrase slates, varied slates and the diagnostic run diverge" loading="lazy" width="1600" height="713"></a><figcaption>TRECVID 2026, Fig. 1</figcaption></figure>
+        <div class="meta"><span class="chip">TRECVID</span>2026</div>
+        <h3 class="pt">Paraphrased Answer Lists for Video Question Answering at TRECVID 2026</h3>
+        <p class="au">Mourya Reddy Karnati, <b>Pranavi Tadivalasa</b></p>
+        <p class="ds">A video question answering system that gives ten ranked answers per question. We also found that the official scores rise with near-duplicate answers, and even with a trailing full stop, so we suggest scoring only the top answer.</p>
+        <a class="rd" href="https://drive.google.com/file/d/1Cs1L9SPf8hwCO2u6yrFkZW0_z6QwAj3a/view">Read paper</a>
+      </article>
+      <article>
+        <figure class="fig"><img src="images/glaucoma.webp" alt="A fundus photograph, its ground-truth optic disc mask, and the predicted mask" loading="lazy" width="989" height="328"><figcaption>B.Tech thesis, optic disc segmentation</figcaption></figure>
+        <div class="meta"><span class="chip">Thesis</span>2024</div>
+        <h3 class="pt">Early Onset Glaucoma Severity Classification</h3>
+        <p class="au"><b>Pranavi Tadivalasa</b> · advised by Dr. Ramesh K. Bhukya, IIIT Allahabad</p>
+        <p class="ds">Locates the optic disc in a retinal photograph with a U-Net, then predicts referable glaucoma and ten associated findings from the cropped region.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.trail{list-style:none;margin:0;padding:0;max-width:50em;position:relative}
+.trail::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:2px;background:color-mix(in srgb,var(--link) 35%,var(--deep))}
+.trail li{position:relative;padding:0 0 40px 36px}
+.trail li:last-child{padding-bottom:0}
+.trail li::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:50%;background:var(--deep);border:2px solid var(--link)}
+.trail li:first-child::before{background:var(--link)}
+.when{font:13px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margin:0}
+.trail h3{font-size:22px;font-weight:450;letter-spacing:-.01em;line-height:1.25;margin:4px 0 0}
+.trail h3 span{color:var(--muted);font-weight:400}
+.trail p{margin:10px 0 0}
+</style>
+<section class="band deep" id="work">
+  <div class="wrap">
+    <div class="head"><h2>Work at Oracle</h2></div>
+    <ol class="trail">
+      <li>
+        <p class="when">Sep 2025 – present · Bengaluru</p>
+        <h3>Data Systems Engineer 2 <span>· Database as a Service</span></h3>
+        <p>I build the data plane of Oracle Vector DB: the APIs for storing, searching and reranking vectors, secure connections to customer databases, model loading, bulk ingestion and index settings. I also worked on the design for serving REST and gRPC from one endpoint, and added OCI Generative AI to failure handling so on-call engineers get a readable root cause.</p>
+      </li>
+      <li>
+        <p class="when">Jun 2024 – Aug 2025 · Bengaluru</p>
+        <h3>Member of Technical Staff 1 <span>· Database as a Service</span></h3>
+        <p>I built the control-plane workflows behind privileged API access control, which lets customers require a second person's approval before sensitive operations on their Exadata databases, and the backend that lets operators run DBaaS commands from an internal portal.</p>
+      </li>
+      <li>
+        <p class="when">May – Jul 2023 · Bengaluru</p>
+        <h3>Server Technology Intern <span>· OCI Data Science</span></h3>
+        <p>I built a fetal-health risk model on OCI Data Science and packaged the whole pipeline, from data ingestion to deployment, so each customer could run it on their own data.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.track{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 calc(50% - 14px);scroll-snap-align:start}
+.shot{position:relative;aspect-ratio:8/5;background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:26px 14px 10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.shot svg{width:100%;height:100%;display:block}
+.il{position:absolute;top:7px;right:12px;font:11px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted)}
+.slide h3{font-size:22px;font-weight:450;letter-spacing:-.01em;line-height:1.2;margin:20px 0 0}
+.slide .tags{font:13px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margin:8px 0 0}
+.slide p{margin:10px 0 0;font-size:17px}
+.slide .go{display:flex;gap:18px;margin-top:10px;font:500 15px "IBM Plex Sans",system-ui,sans-serif}
+.ctrl{display:flex;align-items:center;gap:12px;margin-top:28px}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:transparent;color:var(--ink);font:20px/1 Newsreader,Georgia,serif;cursor:pointer}
+.ctrl button:hover:not(:disabled){border-color:var(--link);color:var(--link)}
+.ctrl button:disabled{opacity:.3;cursor:default}
+.count{font:13px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margin-left:6px}
+.ill{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:12px}
+.ill text{fill:var(--ink)}
+.ill .m{fill:var(--muted)}
+.ill .a{fill:var(--link)}
+.ill .w{fill:var(--warm)}
+.ill .s{fill:var(--soft)}
+.ill .b{fill:var(--bg)}
+.ill .k{stroke:var(--line);fill:none}
+.ill .ka{stroke:var(--link);fill:none;stroke-width:1.6}
+.ill .box{fill:var(--bg);stroke:var(--line)}
+.ill .boxa{fill:color-mix(in srgb,var(--link) 14%,var(--bg));stroke:var(--link)}
+.ill .wall{fill:color-mix(in srgb,var(--ink) 72%,var(--bg))}
+.ill .vis{fill:color-mix(in srgb,var(--link) 26%,var(--bg))}
+.ill .dim{opacity:.45}
+@media(max-width:760px){.slide{flex-basis:88%}}
+</style>
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="head"><h2>Projects</h2><a href="https://github.com/Ms-Error">All on GitHub</a></div>
+    <div class="track" id="track" tabindex="0" aria-label="Projects. Use the left and right arrow keys to browse.">
+
+      <article class="slide">
+        <div class="shot"><span class="il">Illustration</span>
+        <svg class="ill" viewBox="0 0 400 250" role="img" aria-label="Two ranked lists, BM25 and HNSW, merged into one fused list by reciprocal rank fusion">
+          <g text-anchor="middle" font-weight="500"><text x="65" y="36">BM25</text><text x="200" y="36">Fused</text><text x="335" y="36">HNSW</text></g>
+          <g class="k" stroke-width="1.2"><path d="M105 62L160 96"/><path d="M105 130H160"/><path d="M105 164L160 198"/><path d="M295 96L240 164"/><path d="M295 130L240 96"/><path d="M295 198L240 130"/></g>
+          <g class="ka"><path d="M105 96L160 62"/><path d="M295 62H240"/></g>
+          <g text-anchor="middle">
+            <rect class="box" x="25" y="50" width="80" height="24" rx="3"/><text x="65" y="66">doc 3</text>
+            <rect class="boxa" x="25" y="84" width="80" height="24" rx="3"/><text x="65" y="100">doc 7</text>
+            <rect class="box" x="25" y="118" width="80" height="24" rx="3"/><text x="65" y="134">doc 1</text>
+            <rect class="box" x="25" y="152" width="80" height="24" rx="3"/><text x="65" y="168">doc 9</text>
+            <g class="dim"><rect class="box" x="25" y="186" width="80" height="24" rx="3"/><text x="65" y="202">doc 4</text></g>
+            <rect class="boxa" x="160" y="50" width="80" height="24" rx="3"/><text x="200" y="66" font-weight="600">doc 7</text>
+            <rect class="box" x="160" y="84" width="80" height="24" rx="3"/><text x="200" y="100">doc 3</text>
+            <rect class="box" x="160" y="118" width="80" height="24" rx="3"/><text x="200" y="134">doc 1</text>
+            <rect class="box" x="160" y="152" width="80" height="24" rx="3"/><text x="200" y="168">doc 2</text>
+            <rect class="box" x="160" y="186" width="80" height="24" rx="3"/><text x="200" y="202">doc 9</text>
+            <rect class="boxa" x="295" y="50" width="80" height="24" rx="3"/><text x="335" y="66">doc 7</text>
+            <rect class="box" x="295" y="84" width="80" height="24" rx="3"/><text x="335" y="100">doc 2</text>
+            <rect class="box" x="295" y="118" width="80" height="24" rx="3"/><text x="335" y="134">doc 3</text>
+            <g class="dim"><rect class="box" x="295" y="152" width="80" height="24" rx="3"/><text x="335" y="168">doc 5</text></g>
+            <rect class="box" x="295" y="186" width="80" height="24" rx="3"/><text x="335" y="202">doc 1</text>
+            <text class="m" x="200" y="238">fused score = Σ 1 / (60 + rank)</text>
+          </g>
+        </svg></div>
+        <h3>Hybrid Search and Storage Engine</h3>
+        <p class="tags">2025 · Go · C++ · LSM tree · HNSW · BM25</p>
+        <p>A key-value store and vector index written from scratch. Keyword (BM25) and vector (HNSW) rankings are merged by reciprocal rank fusion, on top of an LSM tree with a lock-free memtable and a group-commit log.</p>
+        <div class="go"><a href="https://github.com/Ms-Error/Hybrid-Search-and-Storage-Engine">Code</a></div>
+      </article>
+
+      <article class="slide">
+        <div class="shot"><span class="il">Illustration</span>
+        <svg class="ill" viewBox="0 0 400 250" role="img" aria-label="A PDF page with a highlighted passage linked to a citation in the answer, with one supported claim and one flagged claim">
+          <rect class="box" x="30" y="20" width="140" height="212" rx="3"/>
+          <text class="m" x="160" y="36" text-anchor="end" font-size="11">p. 4</text>
+          <g class="s"><rect x="44" y="46" width="112" height="5" rx="2"/><rect x="44" y="58" width="98" height="5" rx="2"/><rect x="44" y="70" width="108" height="5" rx="2"/><rect x="44" y="82" width="70" height="5" rx="2"/></g>
+          <rect x="38" y="98" width="124" height="46" rx="3" style="fill:color-mix(in srgb,var(--link) 16%,var(--bg))"/>
+          <g class="a" opacity=".7"><rect x="44" y="106" width="110" height="5" rx="2"/><rect x="44" y="118" width="102" height="5" rx="2"/><rect x="44" y="130" width="84" height="5" rx="2"/></g>
+          <g class="s"><rect x="44" y="158" width="112" height="5" rx="2"/><rect x="44" y="170" width="96" height="5" rx="2"/><rect x="44" y="182" width="108" height="5" rx="2"/><rect x="44" y="194" width="60" height="5" rx="2"/><rect x="44" y="206" width="100" height="5" rx="2"/></g>
+          <path class="ka" stroke-dasharray="4 4" d="M330 70C325 22 200 30 162 112"/>
+          <rect class="box" x="196" y="40" width="176" height="166" rx="6"/>
+          <text x="212" y="62" font-weight="600">Answer</text>
+          <g class="s"><rect x="212" y="72" width="144" height="5" rx="2"/><rect x="212" y="84" width="100" height="5" rx="2"/></g>
+          <rect class="a" x="320" y="78" width="22" height="15" rx="3"/><text class="b" x="331" y="89" text-anchor="middle" font-size="11" font-weight="600">1</text>
+          <g class="w" opacity=".75"><rect x="212" y="104" width="144" height="5" rx="2"/><rect x="212" y="116" width="78" height="5" rx="2"/></g>
+          <path class="k" d="M212 136H356"/>
+          <path d="M214 156l4 4 8-9" style="stroke:var(--link)" stroke-width="2" fill="none"/><text x="234" y="160">Supported by p. 4</text>
+          <circle class="w" cx="220" cy="181" r="5"/><text x="234" y="185">Not in the sources</text>
+        </svg></div>
+        <h3>Document Q&amp;A with Page Citations</h3>
+        <p class="tags">2025 · Python · FastAPI · Next.js · SQLite · ONNX</p>
+        <p>Ask questions about a PDF and click a citation to jump to its page. Embeddings run locally, and a word-overlap check flags answer sentences the retrieved passages do not support.</p>
+        <div class="go"><a href="https://github.com/Ms-Error/Document-Question-Answering-with-Page-Citations">Code</a></div>
+      </article>
+
+      <article class="slide">
+        <div class="shot"><span class="il">Illustration</span>
+        <svg class="ill" viewBox="0 0 400 250" role="img" aria-label="A strip of video clips with a screener score for each; two clips above the threshold are sent for confirmation">
+          <rect x="20" y="22" width="360" height="56" rx="3" style="fill:color-mix(in srgb,var(--ink) 82%,var(--bg))"/>
+          <g id="frames"></g>
+          <path class="k" d="M20 200H380"/>
+          <g id="bars"></g>
+          <path d="M20 145H380" style="stroke:var(--warm)" stroke-dasharray="5 4" fill="none"/>
+          <text class="w" x="22" y="139" font-size="11">threshold 0.55</text>
+          <text class="m" x="20" y="226">Screener score for each 10-second clip</text>
+          <text x="20" y="243">Clips 6 and 7 go to a larger model, then a webhook</text>
+        </svg></div>
+        <h3>Live Video Event Detection</h3>
+        <p class="tags">2025 · Python · Redis · RTSP · Qwen3-VL</p>
+        <p>Describe an event in plain English, such as a person falling and not getting up, and the system watches a live camera for it. A small reranker screens short clips, a larger model confirms, and a webhook sends the clip.</p>
+        <div class="go"><a href="https://github.com/Ms-Error/Live-Video-Event-Detection">Code</a></div>
+      </article>
+
+      <article class="slide">
+        <div class="shot"><span class="il">Illustration · times from the repo's results</span>
+        <svg class="ill" viewBox="0 0 400 250" role="img" aria-label="Work per MPI rank before and after key salting: one overloaded rank without salting, balanced ranks with it; query time falls from 91.7 to 41.7 milliseconds">
+          <g text-anchor="middle" font-weight="500"><text x="104" y="28">Without salting</text><text x="296" y="28">With salting</text></g>
+          <path class="k" d="M200 22V212"/>
+          <path class="k" d="M20 190H188M212 190H380"/>
+          <rect class="w" x="25" y="40" width="14" height="150" rx="2"/><text class="m" x="32" y="205" text-anchor="middle" font-size="11">0</text><rect class="s" x="45" y="176" width="14" height="14" rx="2"/><text class="m" x="52" y="205" text-anchor="middle" font-size="11">1</text><rect class="s" x="65" y="178" width="14" height="12" rx="2"/><text class="m" x="72" y="205" text-anchor="middle" font-size="11">2</text><rect class="s" x="85" y="174" width="14" height="16" rx="2"/><text class="m" x="92" y="205" text-anchor="middle" font-size="11">3</text><rect class="s" x="105" y="177" width="14" height="13" rx="2"/><text class="m" x="112" y="205" text-anchor="middle" font-size="11">4</text><rect class="s" x="125" y="175" width="14" height="15" rx="2"/><text class="m" x="132" y="205" text-anchor="middle" font-size="11">5</text><rect class="s" x="145" y="178" width="14" height="12" rx="2"/><text class="m" x="152" y="205" text-anchor="middle" font-size="11">6</text><rect class="s" x="165" y="176" width="14" height="14" rx="2"/><text class="m" x="172" y="205" text-anchor="middle" font-size="11">7</text>
+          <rect class="a" x="217" y="156" width="14" height="34" rx="2"/><text class="m" x="224" y="205" text-anchor="middle" font-size="11">0</text><rect class="a" x="237" y="160" width="14" height="30" rx="2"/><text class="m" x="244" y="205" text-anchor="middle" font-size="11">1</text><rect class="a" x="257" y="158" width="14" height="32" rx="2"/><text class="m" x="264" y="205" text-anchor="middle" font-size="11">2</text><rect class="a" x="277" y="161" width="14" height="29" rx="2"/><text class="m" x="284" y="205" text-anchor="middle" font-size="11">3</text><rect class="a" x="297" y="157" width="14" height="33" rx="2"/><text class="m" x="304" y="205" text-anchor="middle" font-size="11">4</text><rect class="a" x="317" y="159" width="14" height="31" rx="2"/><text class="m" x="324" y="205" text-anchor="middle" font-size="11">5</text><rect class="a" x="337" y="160" width="14" height="30" rx="2"/><text class="m" x="344" y="205" text-anchor="middle" font-size="11">6</text><rect class="a" x="357" y="158" width="14" height="32" rx="2"/><text class="m" x="364" y="205" text-anchor="middle" font-size="11">7</text>
+          <text class="w" x="47" y="48" font-size="11">hot group</text>
+          <text class="m" x="24" y="222" font-size="11">MPI rank</text>
+          <g text-anchor="middle" font-weight="600"><text class="w" x="104" y="240">91.7 ms</text><text class="a" x="296" y="240">41.7 ms</text></g>
+        </svg></div>
+        <h3>Distributed Analytical Query Engine</h3>
+        <p class="tags">C++ · MPI · OpenMP · Slurm</p>
+        <p>An in-memory MPP engine that ranks sales revenue by region and product category, using MPI between ranks and OpenMP within each. It samples partitions to find skewed groups and salts their keys to spread the work; with extreme skew on 20 million rows across 8 ranks, the query went from 91.7 ms to 41.7 ms.</p>
+        <div class="go"><a href="https://github.com/Ms-Error/Distributed-Analytical-Query-Engine">Code</a></div>
+      </article>
+
+      <article class="slide">
+        <div class="shot"><span class="il">Illustration</span>
+        <svg class="ill" viewBox="0 0 400 250" role="img" aria-label="A search box with a query and four ranked coding problems with BM25 score bars">
+          <rect class="box" x="24" y="20" width="352" height="34" rx="17"/>
+          <circle cx="46" cy="36" r="6" fill="none" style="stroke:var(--muted)" stroke-width="1.6"/><path d="M50 40l5 5" style="stroke:var(--muted)" stroke-width="1.6"/>
+          <text x="64" y="41" font-size="13">two sum sorted aray</text>
+          <text class="m" x="364" y="41" text-anchor="end" font-size="11">corrected: array</text>
+          <g id="results"></g>
+          <text class="m" x="28" y="242">BM25 over 3,023 problems, with spell correction and lemmatization</text>
+        </svg></div>
+        <h3>Searchify</h3>
+        <p class="tags">Node.js · Express · BM25</p>
+        <p>A search engine for 3,023 coding problems. Queries are spell-corrected and lemmatized, then ranked with BM25 and a boost for matching titles.</p>
+        <div class="go"><a href="https://github.com/Ms-Error/Searchify">Code</a></div>
+      </article>
+
+      <article class="slide">
+        <div class="shot"><span class="il">Illustration</span>
+        <svg class="ill" viewBox="0 0 400 250" role="img" aria-label="A call graph with the slowest path highlighted and an exception count on one method">
+          <g class="k" stroke-width="1.2"><path d="M200 53L200 95"/><path d="M200 53L300 95"/><path d="M100 125L164 165"/><path d="M300 125V165"/></g>
+          <g class="ka"><path d="M200 53L100 95"/><path d="M100 125L60 165"/></g>
+          <g text-anchor="middle">
+            <rect class="boxa" x="152" y="23" width="96" height="30" rx="4"/><text x="200" y="42">main()</text><text class="m" x="262" y="42" text-anchor="start" font-size="11">480 ms</text>
+            <rect class="boxa" x="52" y="95" width="96" height="30" rx="4"/><text x="100" y="114">parse()</text><text class="a" x="46" y="114" font-size="11" text-anchor="end">390 ms</text>
+            <rect class="box" x="152" y="95" width="96" height="30" rx="4"/><text x="200" y="114">validate()</text><text class="m" x="200" y="141" font-size="11">40 ms</text>
+            <rect class="box" x="252" y="95" width="96" height="30" rx="4"/><text x="300" y="114">save()</text><text class="m" x="294" y="141" font-size="11" text-anchor="end">50 ms</text>
+            <rect class="boxa" x="12" y="165" width="96" height="30" rx="4"/><text x="60" y="184">tokenize()</text><text class="a" x="60" y="211" font-size="11">310 ms</text>
+            <rect class="box" x="116" y="165" width="96" height="30" rx="4"/><text x="164" y="184">readFile()</text><text class="m" x="164" y="211" font-size="11">70 ms</text>
+            <rect class="box" x="252" y="165" width="96" height="30" rx="4"/><text x="300" y="184">write()</text><text class="m" x="300" y="211" font-size="11">45 ms</text>
+            <circle class="w" cx="348" cy="95" r="9"/><text class="b" x="348" y="99" font-size="11" font-weight="600">2</text>
+          </g>
+          <text class="w" x="348" y="80" font-size="11" text-anchor="middle">exceptions</text>
+          <text class="m" x="12" y="240">Slowest path and exception counts from woven bytecode</text>
+        </svg></div>
+        <h3>Java Source Code Analyzer</h3>
+        <p class="tags">AspectJ · Express · Firestore · React</p>
+        <p>Weaves monitoring code into a compiled Java program with AspectJ, then reports call frequencies, execution paths, timings and exceptions on a dashboard, so slow paths and buggy methods stand out.</p>
+        <div class="go"><a href="https://github.com/Ms-Error/Java-Source-Code-Analyzer">Code</a></div>
+      </article>
+
+      <article class="slide">
+        <div class="shot"><span class="il">Illustration</span>
+        <svg class="ill" viewBox="0 0 400 250" role="img" aria-label="A learning feed with video post cards showing likes, views and comments">
+          <rect class="box" x="20" y="16" width="360" height="218" rx="6"/>
+          <path class="k" d="M20 46H380"/>
+          <text x="34" y="36" font-weight="600">LearnFlow</text>
+          <rect class="s" x="150" y="24" width="150" height="15" rx="7"/><text class="m" x="160" y="35" font-size="10">Search posts</text>
+          <circle cx="362" cy="31" r="8" style="fill:color-mix(in srgb,var(--link) 30%,var(--bg))"/>
+          <g id="cards"></g>
+        </svg></div>
+        <h3>LearnFlow</h3>
+        <p class="tags">Node.js · Express · MongoDB · S3 · Google sign-in</p>
+        <p>A platform for sharing short learning posts with video. Signing in uses Google, uploads go straight to S3 through presigned links, and posts carry likes, views, comments and search.</p>
+        <div class="go"><a href="https://github.com/Ms-Error/LearnFlow">Code</a></div>
+      </article>
+
+      <article class="slide">
+        <div class="shot"><span class="il">Computed in your browser</span>
+        <svg class="ill" id="rover" viewBox="0 0 400 250" role="img" aria-label="A grid with walls, the cells A* explored, and the shortest path from start to goal"></svg></div>
+        <h3>Mars Exploration Rover Path</h3>
+        <p class="tags">2022 · JavaScript · A* · Dijkstra · BFS</p>
+        <p>An interactive grid where you draw walls, drag the start and goal, and compare how A*, Dijkstra and breadth-first search find the rover's shortest path, with distance, time and cells visited for each.</p>
+        <div class="go"><a href="https://preeminent-donut-c4080b.netlify.app/">Live demo</a><a href="https://github.com/Ms-Error/Mars-Exploration-Rover-Path">Code</a></div>
+      </article>
+
+    </div>
+    <div class="ctrl">
+      <button type="button" id="prev" aria-label="Previous project">‹</button>
+      <button type="button" id="next" aria-label="Next project">›</button>
+      <span class="count" id="count">1 / 8</span>
+    </div>
+  </div>
+</section>
+
+
+<style>
+.rec{list-style:none;margin:0;padding:0;max-width:52em}
+.rec li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px solid var(--rule)}
+.rec li:last-child{border-bottom:1px solid var(--rule)}
+.rec span:first-child{font:13px/2.1 "IBM Plex Sans",system-ui,sans-serif;color:var(--muted)}
+@media(max-width:600px){.rec li{grid-template-columns:1fr;gap:0}}
+</style>
+<section class="band tint" id="recognition">
+  <div class="wrap">
+    <div class="head"><h2>Mentoring and recognition</h2></div>
+    <ul class="rec">
+      <li><span>Mentoring</span><span>Google Summer of Code mentor for AOSSIE, guiding a contributor on Perspective.</span></li>
+      <li><span>Teaching</span><span>ICPC Women Community mentor; workshops on algorithms and web development for more than 5,000 participants.</span></li>
+      <li><span>Scholarships</span><span>Harvard WECode Scholar (2023); Bertelsmann Next Generation Tech Booster and Women in Cloud scholarships.</span></li>
+      <li><span>Programming</span><span>813th worldwide in Google Code Jam to I/O for Women (2022); 27th in the Ada Lovelace National Girls' Programming Contest.</span></li>
+      <li><span>Programs</span><span>Selected for Microsoft Engage 2022 and Microsoft include&lt;Her&gt; Cohort 2.0.</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:var(--tint);border-top:1px solid var(--rule);padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:10px 24px;flex-wrap:wrap}
+.fl{display:flex;flex-wrap:wrap;gap:6px 20px;font:14px "IBM Plex Sans",system-ui,sans-serif}
+.fl a{color:var(--muted)}
+.cp{font-size:17px}
+.cp small{font:13px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margin-left:12px}
+</style>
+<footer>
+  <div class="wrap">
+    <span class="cp">© 2026 Pranavi Tadivalasa <small>Updated Dec 2026</small></span>
+    <span class="fl"><a href="mailto:tpranavi29@gmail.com">Email</a><a href="https://drive.google.com/file/d/17foduy3fsWICCdwU0TnPopvwmMqVjoyL/view?usp=sharing">Resume</a><a href="https://github.com/Ms-Error">GitHub</a><a href="https://www.linkedin.com/in/pranavi-t-3a7815218/">LinkedIn</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const t=document.getElementById('track'),sl=[...t.querySelectorAll('.slide')],c=document.getElementById('count'),pv=document.getElementById('prev'),nx=document.getElementById('next');
+let cur=0;
+const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+const go=i=>{i=Math.max(0,Math.min(sl.length-1,i));t.scrollTo({left:sl[i].offsetLeft-sl[0].offsetLeft,behavior:smooth()})};
+const upd=()=>{let best=0,bd=1e9;sl.forEach((s,i)=>{const d=Math.abs(s.offsetLeft-sl[0].offsetLeft-t.scrollLeft);if(d<bd){bd=d;best=i}});const end=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;cur=best;c.textContent=(cur+1)+' / '+sl.length;pv.disabled=t.scrollLeft<4;nx.disabled=end};
+pv.addEventListener('click',()=>go(cur-1));nx.addEventListener('click',()=>go(cur+1));
+t.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+const ro=new ResizeObserver(upd);ro.observe(t);upd();
+const NS='http://www.w3.org/2000/svg';
+const el=(p,tag,a,txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e};
+const fr=document.getElementById('frames'),br=document.getElementById('bars');
+if(fr&&br){const sc=[.18,.22,.15,.31,.48,.82,.76,.29];
+sc.forEach((s,i)=>{const x=28+i*44;el(fr,'rect',{x,y:30,width:38,height:40,rx:2,style:'fill:color-mix(in srgb,var(--bg) 80%,var(--ink))'});
+if(i===5){el(fr,'rect',{x:x+9,y:58,width:16,height:4,rx:1,style:'fill:var(--muted)'});el(fr,'circle',{cx:x+29,cy:60,r:3.2,style:'fill:var(--muted)'})}
+else{el(fr,'circle',{cx:x+19,cy:43,r:3.2,style:'fill:var(--muted)'});el(fr,'rect',{x:x+17,y:47,width:4,height:14,rx:1,style:'fill:var(--muted)'})}
+const h=s*100,bx=x+9;el(br,'rect',{x:bx,y:200-h,width:20,height:h,rx:2,class:s>.55?'w':'s'});
+if(s>.55)el(br,'text',{x:bx+10,y:195-h,'text-anchor':'middle','font-size':11,class:'w'},s.toFixed(2))});}
+const rs=document.getElementById('results');
+if(rs){[["Two Sum II - Input Array Is Sorted",9.4],["Two Sum",7.1],["3Sum",5.0],["Remove Duplicates from Sorted Array",4.2]].forEach(([t,s],i)=>{const y=86+i*38;
+el(rs,'text',{x:28,y,'font-size':13},t);el(rs,'text',{x:28,y:y+15,'font-size':11,class:'m'},'BM25 '+s.toFixed(1));
+el(rs,'rect',{x:276,y:y-9,width:88,height:8,rx:4,class:'s'});el(rs,'rect',{x:276,y:y-9,width:88*s/9.4,height:8,rx:4,class:'a'})});}
+const cd=document.getElementById('cards');
+if(cd){[[24,310,5],[41,520,12],[9,140,2]].forEach(([l,v,c],i)=>{const x=34+i*114;
+el(cd,'rect',{x,y:58,width:104,height:164,rx:4,class:'box'});el(cd,'rect',{x:x+8,y:66,width:88,height:56,rx:3,class:'s'});
+el(cd,'path',{d:`M${x+45} 85L${x+61} 94L${x+45} 103Z`,class:'a'});
+el(cd,'rect',{x:x+8,y:134,width:78,height:6,rx:3,style:'fill:var(--ink);opacity:.7'});el(cd,'rect',{x:x+8,y:146,width:56,height:6,rx:3,class:'s'});
+[[l,'likes'],[v,'views'],[c,'comments']].forEach(([n,w],j)=>el(cd,'text',{x:x+8,y:174+j*16,'font-size':11,class:'m'},n+' '+w))});}
+const rv=document.getElementById('rover');
+if(rv){const C=17,R=9,S=22,ox=13,oy=10,wall=new Set();
+for(let r=3;r<=8;r++)wall.add(5+','+r);for(let r=0;r<=6;r++)wall.add(11+','+r);[[8,0],[8,1],[8,2],[8,3],[8,4]].forEach(([c,r])=>wall.add(c+','+r));
+const st=[1,6],gl=[15,2],key=p=>p[0]+','+p[1],hh=p=>Math.abs(p[0]-gl[0])+Math.abs(p[1]-gl[1]);
+const g={},par={},closed=new Set(),open=[st];g[key(st)]=0;
+while(open.length){open.sort((a,b)=>(g[key(a)]+hh(a))-(g[key(b)]+hh(b))||hh(a)-hh(b));const cur=open.shift(),ck=key(cur);if(closed.has(ck))continue;closed.add(ck);if(ck===key(gl))break;
+for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=[cur[0]+dx,cur[1]+dy],nk=key(n);if(n[0]<0||n[1]<0||n[0]>=C||n[1]>=R||wall.has(nk)||closed.has(nk))continue;const ng=g[ck]+1;if(g[nk]===undefined||ng<g[nk]){g[nk]=ng;par[nk]=ck;open.push(n)}}}
+const path=new Set();let k=key(gl);while(k){path.add(k);k=par[k]}
+for(let r=0;r<R;r++)for(let c=0;c<C;c++){const kk=c+','+r,x=ox+c*S+1,y=oy+r*S+1;let cl='box';if(wall.has(kk))cl='wall';else if(path.has(kk))cl='a';else if(closed.has(kk))cl='vis';el(rv,'rect',{x,y,width:S-2,height:S-2,rx:2,class:cl})}
+[[st,'S','w'],[gl,'G','w']].forEach(([p,t,c])=>{const x=ox+p[0]*S+1,y=oy+p[1]*S+1;el(rv,'rect',{x,y,width:S-2,height:S-2,rx:2,class:c});el(rv,'text',{x:x+10,y:y+14,'text-anchor':'middle','font-size':11,'font-weight':600,class:'b'},t)});
+el(rv,'text',{x:13,y:236,class:'m'},`A* on a sample grid: ${closed.size} cells explored, path of ${path.size-1} steps`);}
+
+const links=[...document.querySelectorAll('.bar nav a[href^="#"]')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-35% 0px -60% 0px'});
+links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
+}
+</script>
+</body>
+</html>
