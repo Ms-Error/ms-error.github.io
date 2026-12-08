@@ -61,7 +61,7 @@ h1{font-size:clamp(40px,5vw,54px);font-weight:380;letter-spacing:-.022em;line-he
 .hero p{margin:0 0 16px}
 .links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;font:500 15px "IBM Plex Sans",system-ui,sans-serif}
 .links a{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--link) 40%,transparent);text-underline-offset:4px}
-.photo{width:100%;aspect-ratio:4/5;background:var(--tint);border:1px solid var(--rule);border-radius:3px;margin-top:10px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.photo{width:100%;aspect-ratio:4/5;border-radius:3px;margin-top:10px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 .photo svg{width:70%;fill:color-mix(in srgb,var(--muted) 35%,var(--tint))}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.photo{order:-1;width:180px;margin:0}}
 </style>
@@ -71,12 +71,12 @@ h1{font-size:clamp(40px,5vw,54px);font-weight:380;letter-spacing:-.022em;line-he
     <div>
       <h1>Pranavi Tadivalasa</h1>
       <p class="role">Data Systems Engineer 2<br>Oracle, Bengaluru</p>
-    <p>I am a Data Systems Engineer 2 at <a href="https://www.oracle.com/">Oracle</a>, where I build vector search capabilities for Oracle Database. I have also developed approval controls for cloud databases and AI-powered failure diagnostics that reduced diagnosis time by 50%.</p>
+       <p>I am a Data Systems Engineer 2 at <a href="https://www.oracle.com/">Oracle</a>, where I build vector search capabilities for Oracle Database. I have also developed approval controls for cloud databases and AI-powered failure diagnostics that reduced diagnosis time by 50%.</p>
 
 <p>My research focuses on information retrieval, question answering, and reliable AI systems. In 2026, I authored four papers across NeurIPS and EMNLP workshops and TREC, including a single-author paper at an EMNLP workshop.</p>
 
 <p>I graduated from <a href="https://www.iiita.ac.in/">IIIT Allahabad</a> in 2024 with a GPA of 9.03/10 and have mentored through Google Summer of Code and ICPC Women.</p>
-       <div class="links">
+      <div class="links">
         <a href="mailto:tpranavi29@gmail.com">Email</a>
         <a href="https://drive.google.com/file/d/17foduy3fsWICCdwU0TnPopvwmMqVjoyL/view?usp=sharing">Resume</a>
         <a href="https://github.com/Ms-Error">GitHub</a>
@@ -93,46 +93,28 @@ h1{font-size:clamp(40px,5vw,54px);font-weight:380;letter-spacing:-.022em;line-he
 </div>
 
 <style>
-.fig img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  border-radius: 3px;
-  background: #fff;
-}
-.feat .fig { margin: 4px 0 0; }
-.feat:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-  margin-bottom: 0;
-}
-
+.feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-bottom:clamp(40px,5vw,64px);border-bottom:1px solid var(--rule);margin-bottom:clamp(40px,5vw,64px)}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,64px) 40px}
-.fig img{display:block;width:100%;height:auto;max-height:180px;object-fit:contain;background:#fff;border-radius:2px}
+.fig img{display:block;width:100%;height:auto;background:#fff;border-radius:2px}
 .fig figcaption{font-style:italic;color:var(--muted);font-size:15px;margin-top:8px}
 figure{margin:0}
 .meta{display:flex;align-items:center;gap:10px;margin:18px 0 10px;font:13px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted)}
 .feat .meta{margin-top:0}
 .chip{border:1px solid var(--rule);border-radius:3px;padding:1px 7px;color:var(--ink)}
-.pt{font-size:clamp(21px,2.2vw,23px);font-weight:440;letter-spacing:-.012em;line-height:1.2;margin:0}
+.pt{font-size:clamp(21px,2.2vw,26px);font-weight:440;letter-spacing:-.012em;line-height:1.2;margin:0}
 .pgrid .pt{font-size:21px;font-weight:470}
 .au{font:14px/1.5 "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margin:8px 0 0}
 .au b{color:var(--ink);font-weight:500}
-.ds{margin:10px 0 0;font-size:17px;line-height:1.6}
+.ds{margin:10px 0 0;font-size:17px}
 .rd{display:inline-block;margin-top:12px;font:500 15px "IBM Plex Sans",system-ui,sans-serif}
-@media(max-width:760px){.feat,.pgrid{grid-template-columns:1fr}.feat{gap:18px}.feat .fig{max-width:360px}}
+@media(max-width:760px){.feat,.pgrid{grid-template-columns:1fr}.feat{gap:20px}}
 </style>
 <section class="band tint" id="research">
   <div class="wrap">
     <div class="head"><h2>Research</h2></div>
 
     <article class="feat">
-      <figure class="fig">
-        <a href="docsem.webp">
-          <img src="docsem.webp" alt="Pipeline: document transcription, evidence localization, quantitative reasoning, and verification with a disagreement adjudicator" width="1800" height="600">
-        </a>
-      </figure>
+      <figure class="fig"><a href="images/docsem.webp"><img src="images/docsem.webp" alt="Pipeline: document transcription, evidence localization, quantitative reasoning, and verification with a disagreement adjudicator" width="1800" height="600"></a><figcaption>DocInsights 2026, system overview</figcaption></figure>
       <div>
         <div class="meta"><span class="chip">EMNLP Workshop</span>2026</div>
         <h3 class="pt">Retrieve, Reason, Verify: A Modular Multi-Model System for DocSem</h3>
@@ -142,65 +124,40 @@ figure{margin:0}
       </div>
     </article>
 
-    <article class="feat">
-      <figure class="fig">
-        <a href="eeg.webp">
-          <img src="eeg.webp" alt="Failure-detection AUROC for LaBraM and CBraMod across four sleep cohorts as signals are added" loading="lazy" width="1600" height="635">
-        </a>
-      </figure>
-      <div>
+    <div class="pgrid">
+      <article>
+        <figure class="fig"><a href="images/eeg.webp"><img src="images/eeg.webp" alt="Failure-detection AUROC for LaBraM and CBraMod across four sleep cohorts as signals are added" loading="lazy" width="1600" height="635"></a><figcaption>NeurIPS GenAI4Health 2026, Fig. 2</figcaption></figure>
         <div class="meta"><span class="chip">NeurIPS Workshop</span>2026</div>
         <h3 class="pt">From Confidence to Explanations: Evaluating Reliability of EEG Foundation Models Across Distribution Shifts</h3>
         <p class="au">Neehar Haldar*, <b>Pranavi Tadivalasa*</b> · *equal contribution</p>
-        <p class="ds">We tested whether the signals that flag a sleep-staging model's mistakes still work on patients from other datasets. Model confidence remained reliable across datasets, while more complex signals did not consistently improve failure detection.</p>
+        <p class="ds">We tested whether the signals that flag a sleep-staging model's mistakes still work on patients from other datasets. Model confidence held up; the more complex signals did not reliably add to it.</p>
         <a class="rd" href="https://openreview.net/forum?id=erXtPiUabh">Read paper</a>
-      </div>
-    </article>
-
-    <article class="feat">
-      <figure class="fig">
-        <a href="trec-rag.webp">
-          <img src="trec-rag.webp" alt="Retrieval architecture with a shared-pool reranking cascade and an evidence-guided hybrid pipeline" loading="lazy" width="1600" height="556">
-        </a>
-      </figure>
-      <div>
+      </article>
+      <article>
+        <figure class="fig"><a href="images/trec-rag.webp"><img src="images/trec-rag.webp" alt="Retrieval architecture with a shared-pool reranking cascade and an evidence-guided hybrid pipeline" loading="lazy" width="1600" height="556"></a><figcaption>TREC RAG 2026, Fig. 1</figcaption></figure>
         <div class="meta"><span class="chip">TREC</span>2026</div>
         <h3 class="pt">Hybrid Retrieval and Cascaded Reranking at TREC RAG 2026</h3>
         <p class="au">Ramesh K. Bhukya, <b>Pranavi Tadivalasa</b>, Mourya Reddy Karnati</p>
         <p class="ds">Eight retrieval runs for questions with several parts. Our reranking cascade had the best precision (0.68), and a run that searches again for missing parts covered more of the answer facts (0.85 against 0.73).</p>
         <a class="rd" href="https://drive.google.com/file/d/1xLk42SHbh6fySmRlQBuZ-B3A9aWlidWx/view">Read paper</a>
-      </div>
-    </article>
-
-    <article class="feat">
-      <figure class="fig">
-        <a href="trecvid.webp">
-          <img src="trecvid.webp" alt="Pipeline showing where paraphrase slates, varied slates and the diagnostic run diverge" loading="lazy" width="1600" height="713">
-        </a>
-      </figure>
-      <div>
+      </article>
+      <article>
+        <figure class="fig"><a href="images/trecvid.webp"><img src="images/trecvid.webp" alt="Pipeline showing where paraphrase slates, varied slates and the diagnostic run diverge" loading="lazy" width="1600" height="713"></a><figcaption>TRECVID 2026, Fig. 1</figcaption></figure>
         <div class="meta"><span class="chip">TRECVID</span>2026</div>
         <h3 class="pt">Paraphrased Answer Lists for Video Question Answering at TRECVID 2026</h3>
         <p class="au">Mourya Reddy Karnati, <b>Pranavi Tadivalasa</b></p>
         <p class="ds">A video question answering system that gives ten ranked answers per question. We also found that the official scores rise with near-duplicate answers, and even with a trailing full stop, so we suggest scoring only the top answer.</p>
         <a class="rd" href="https://drive.google.com/file/d/1Cs1L9SPf8hwCO2u6yrFkZW0_z6QwAj3a/view">Read paper</a>
-      </div>
-    </article>
-
-    <article class="feat">
-      <figure class="fig">
-        <a href="glaucoma.webp">
-          <img src="glaucoma.webp" alt="A fundus photograph, its ground-truth optic disc mask, and the predicted mask" loading="lazy" width="989" height="328">
-        </a>
-      </figure>
-      <div>
+      </article>
+      <article>
+        <figure class="fig"><img src="images/glaucoma.webp" alt="A fundus photograph, its ground-truth optic disc mask, and the predicted mask" loading="lazy" width="989" height="328"><figcaption>B.Tech thesis, optic disc segmentation</figcaption></figure>
         <div class="meta"><span class="chip">Thesis</span>2024</div>
         <h3 class="pt">Early Onset Glaucoma Severity Classification</h3>
-        <p class="au"><b>Pranavi Tadivalasa</b> · advised by Dr. Ramesh K. Bhukya, IIIT Allahabad</p>
-        <p class="ds">Developed a deep learning framework for early glaucoma screening using the JUSTRAIGS dataset of over 100,000 retinal images. The framework uses EfficientU-Net to localize the optic disc and extract clinically relevant regions, followed by binary classification to detect referable glaucoma and multi-label classification to identify ten associated clinical findings. Evaluated multiple CNN architectures, with EfficientNetV2-L achieving a ROC-AUC of 0.996 for glaucoma detection and InceptionV3 achieving 93.2% test accuracy in identifying associated findings.</p>
-      </div>
-    </article>
-
+        <p class="au"><b>Pranavi Tadivalasa</b> · Supervised by Dr. Ramesh K. Bhukya, IIIT Allahabad</p>
+          <p class="ds">Developed a deep learning framework for early glaucoma screening using the JUSTRAIGS dataset of over 100,000 retinal images. The framework uses EfficientU-Net to localize the optic disc and extract clinically relevant regions, followed by binary classification to detect referable glaucoma and multi-label classification to identify ten associated clinical findings. Evaluated multiple CNN architectures, with EfficientNetV2-L achieving a ROC-AUC of 0.996 for glaucoma detection and InceptionV3 achieving 93.2% test accuracy in identifying associated findings.</p>
+     
+      </article>
+    </div>
   </div>
 </section>
 
